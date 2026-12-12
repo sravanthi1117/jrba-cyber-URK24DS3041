@@ -1,0 +1,34 @@
+
+title: Web Attack Pattern Detection
+id: 100006
+status: experimental
+description: Detects suspicious web request paths associated with traversal, injection, and exposed sensitive files.
+author: JRBA Cybersecurity Assessment
+date: 2026/12/10
+logsource:
+    category: webserver
+detection:
+    selection:
+        suspicious_path:
+            - '../'
+            - '/etc/passwd'
+            - "' or '1'='1"
+            - 'union select'
+            - '<script'
+            - '/.env'
+            - '/.git/'
+            - '/wp-admin'
+            - '/wp-login'
+            - '/backup/'
+    condition: selection
+fields:
+    - ip
+    - path
+    - ts
+falsepositives:
+    - Authorized vulnerability scanning
+    - Security testing
+level: high
+tags:
+    - attack.initial_access
+    - attack.t1190

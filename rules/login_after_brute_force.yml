@@ -1,0 +1,25 @@
+
+title: Login After Brute Force Detection
+id: 100003
+status: experimental
+description: Detects successful external SSH password logins after multiple failed login attempts.
+author: JRBA Cybersecurity Assessment
+date: 2026/12/10
+logsource:
+    product: linux
+    service: sshd
+detection:
+    selection:
+        event: accepted
+        process: sshd
+    condition: selection
+fields:
+    - ip
+    - user
+    - ts
+falsepositives:
+    - Legitimate users recovering access after incorrect password attempts
+level: critical
+tags:
+    - attack.initial_access
+    - attack.t1078

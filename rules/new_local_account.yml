@@ -1,0 +1,24 @@
+
+title: New Local Account Detection
+id: 100004
+status: experimental
+description: Detects the creation of new local user accounts on Linux systems.
+author: JRBA Cybersecurity Assessment
+date: 2026/12/10
+logsource:
+    product: linux
+    service: auditd
+detection:
+    selection:
+        event: new_user
+        process: useradd
+    condition: selection
+fields:
+    - user
+    - ts
+falsepositives:
+    - Authorized system administrator creating a new user
+level: high
+tags:
+    - attack.persistence
+    - attack.t1136.001
